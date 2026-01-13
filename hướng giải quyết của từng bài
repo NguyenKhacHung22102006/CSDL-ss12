@@ -1,0 +1,297 @@
+🔹 BÀI 1 – QUẢN LÝ NGƯỜI DÙNG
+Chức năng
+
+Đăng ký tài khoản người dùng
+
+Cần làm
+
+Tạo bảng Users
+
+Thiết lập:
+
+PRIMARY KEY cho user_id
+
+UNIQUE cho username, email
+
+Viết truy vấn:
+
+Thêm người dùng mới
+
+Hiển thị danh sách người dùng
+
+Hướng giải quyết
+
+Tạo bảng Users với đầy đủ ràng buộc
+
+Sử dụng AUTO_INCREMENT cho user_id
+
+Dùng INSERT để thêm người dùng
+
+Dùng SELECT để kiểm tra dữ liệu
+
+🔹 BÀI 2 – HIỂN THỊ THÔNG TIN CÔNG KHAI BẰNG VIEW
+Chức năng
+
+Trang hồ sơ công khai
+
+Cần làm
+
+Tạo View vw_public_users
+
+Chỉ hiển thị:
+
+user_id
+
+username
+
+created_at
+
+Thực hiện truy vấn từ View
+
+Hướng giải quyết
+
+Xác định các cột được phép công khai
+
+Tạo View chỉ chứa các cột đó
+
+Thực hiện SELECT từ View
+
+So sánh với truy vấn trực tiếp từ bảng Users
+
+🔹 BÀI 3 – TỐI ƯU TÌM KIẾM BẰNG INDEX
+Chức năng
+
+Tìm kiếm người dùng theo username
+
+Cần làm
+
+Tạo Index cho Users.username
+
+Viết truy vấn tìm người dùng theo username
+
+Hướng giải quyết
+
+Tạo Index cho cột username
+
+Viết truy vấn SELECT ... WHERE username LIKE ...
+
+So sánh lý thuyết truy vấn có và không có Index
+
+II. MỨC ĐỘ KHÁ
+
+
+🔹 BÀI 4 – ĐĂNG BÀI VIẾT BẰNG STORED PROCEDURE
+Chức năng
+
+Người dùng đăng bài viết
+
+Cần làm
+
+Viết Procedure sp_create_post
+
+Tham số:
+
+IN p_user_id
+
+IN p_content
+
+Kiểm tra user tồn tại
+
+Hướng giải quyết
+
+Nhận tham số đầu vào
+
+Kiểm tra user_id trong bảng Users
+
+Nếu tồn tại → thêm vào bảng Posts
+
+Nếu không → thông báo lỗi
+
+🔹 BÀI 5 – HIỂN THỊ NEWS FEED BẰNG VIEW
+Chức năng
+
+Trang chủ mạng xã hội
+
+Cần làm
+
+Tạo View vw_recent_posts
+
+Lấy bài viết trong 7 ngày gần nhất
+
+Hướng giải quyết
+
+Viết truy vấn lọc bài viết theo thời gian
+
+Đóng gói truy vấn vào View
+
+Truy vấn dữ liệu từ View
+
+🔹 BÀI 6 – TỐI ƯU TRUY VẤN BÀI VIẾT
+Chức năng
+
+Xem bài viết của một người dùng
+
+Cần làm
+
+Tạo:
+
+Index cho Posts.user_id
+
+Composite Index (user_id, created_at)
+
+Truy vấn bài viết theo thời gian giảm dần
+
+Hướng giải quyết
+
+Xác định điều kiện WHERE và ORDER BY
+
+Tạo Composite Index phù hợp
+
+Viết truy vấn lấy danh sách bài viết
+
+🔹 BÀI 7 – THỐNG KÊ BÀI VIẾT BẰNG PROCEDURE
+Chức năng
+
+Thống kê số bài viết của người dùng
+
+Cần làm
+
+Viết Procedure sp_count_posts
+
+Tham số:
+
+IN p_user_id
+
+OUT p_total
+
+Hướng giải quyết
+
+Nhận user_id
+
+Đếm số bài viết trong bảng Posts
+
+Gán kết quả cho biến OUT
+
+Gọi Procedure và hiển thị kết quả
+
+III. MỨC ĐỘ GIỎI
+
+
+🔹 BÀI 8 – VIEW WITH CHECK OPTION
+Chức năng
+
+Kiểm soát dữ liệu người dùng
+
+Cần làm
+
+Tạo View có điều kiện lọc
+
+Áp dụng WITH CHECK OPTION
+
+Hướng giải quyết
+
+Tạo View với điều kiện WHERE
+
+Thêm WITH CHECK OPTION
+
+Thử INSERT / UPDATE thông qua View
+
+🔹 BÀI 9 – QUẢN LÝ KẾT BẠN
+Chức năng
+
+Gửi lời mời kết bạn
+
+Cần làm
+
+Viết Procedure sp_add_friend
+
+Không cho kết bạn với chính mình
+
+Hướng giải quyết
+
+Nhận p_user_id, p_friend_id
+
+Dùng IF / ELSE kiểm tra điều kiện
+
+Thêm dữ liệu vào bảng Friends
+
+🔹 BÀI 10 – GỢI Ý BẠN BÈ
+Chức năng
+
+Gợi ý bạn bè cho người dùng
+
+Cần làm
+
+Viết Procedure sp_suggest_friends
+
+Tham số INOUT p_limit
+
+Sử dụng IF / ELSE, WHILE
+
+Hướng giải quyết
+
+Khai báo biến cần thiết
+
+Duyệt danh sách người dùng
+
+Lọc người chưa kết bạn
+
+Trả về danh sách gợi ý
+
+IV. MỨC ĐỘ XUẤT SẮC
+
+
+🔹 BÀI 12 – QUẢN LÝ BÌNH LUẬN
+Cần làm
+
+Procedure sp_add_comment
+
+Kiểm tra user và post tồn tại
+
+Tạo View hiển thị bình luận
+
+Hướng giải quyết
+
+Kiểm tra dữ liệu tồn tại
+
+Nếu hợp lệ → thêm bình luận
+
+Tạo View hiển thị nội dung, người bình luận, thời gian
+
+🔹 BÀI 13 – QUẢN LÝ LƯỢT THÍCH
+Cần làm
+
+Procedure sp_like_post
+
+Không cho thích trùng
+
+View thống kê lượt thích
+
+Hướng giải quyết
+
+Kiểm tra đã tồn tại lượt thích hay chưa
+
+Nếu chưa → thêm vào bảng Likes
+
+Tạo View thống kê số lượt thích
+
+🔹 BÀI 14 – TÌM KIẾM NGƯỜI DÙNG & BÀI VIẾT
+Cần làm
+
+Procedure sp_search_social
+
+Tham số:
+
+p_option
+
+p_keyword
+
+Hướng giải quyết
+
+Dùng IF / ELSEIF / ELSE
+
+p_option = 1 → tìm user theo username
+
+p_option = 2 → tìm post theo content
+
+Trường hợp khác → trả thông báo lỗi
